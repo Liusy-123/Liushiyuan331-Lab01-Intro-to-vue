@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vue Demo</title>
+    <!-- 引入 Vue 框架 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <!-- Vue 要挂载的根容器 -->
+    <div id="app">
+        <h1>Shopping Cart</h1>
+        <p>Cart Count: {{ cartCount }}</p>
+        <p>Cart Items: {{ cart.length }}</p>
+        <div v-if="cart.length > 0">
+            <h3>Products in Cart:</h3>
+            <ul>
+                <li v-for="(quantity, key) in productQuantities" :key="key">
+                    Product {{ key.split('-')[0] }}, Color: {{ key.split('-')[1] }}: {{ quantity }}
+                </li>
+            </ul>
+        </div>
+        <!-- 添加组件标签，并传递 premium 属性和绑定 add-to-cart 事件 -->
+        <product-display :premium="premium" @add-to-cart="addToCart" @remove-from-cart="removeFromCart"></product-display>
+        <review-form @review-submitted="onReviewSubmitted"></review-form>
+    <review-list v-if="reviews.length > 0" :reviews="reviews"></review-list>
+    </div>
+    <!-- 引入组件文件 (组件文件必须在main.js之前加载) -->
+    <script src="components/ProductDisplay.js"></script>
+    <script src="components/ProductDetails.js"></script>
+    <script src="components/ReviewForm.js"></script>
+    <script src="components/ReviewList.js"></script>
+    <!-- 引入业务逻辑文件 (确保在组件文件之后加载) -->
+    <script src="main.js"></script>
+</body>
+
+</html>
